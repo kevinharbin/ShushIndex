@@ -12,32 +12,33 @@ const SOURCES = [
 ];
 export const sourceOf = tester => SOURCES.find(([, names]) => names.test(tester))?.[0] ?? null;
 
+// Each test is one line, even inside quotes, so a missing quote costs that line and not the whole file.
+// A record that can't be read has a problem instead of being usable.
 export function parseCsv(text) {
   const records = [];
-  let record = [], field = '', quoted = false, line = 1, start = 1;
+  let record = [], field = '', quoted = false, line = 1, problem = '';
   const inchHint = 'Inside double quotes, write an inch mark twice, like "AI-AX 20"" bolt action"';
   const endRecord = () => {
     record.push(field.trim());
-    if (record.some(v => v !== '')) records.push({ line: start, values: record });
-    record = []; field = '';
+    if (quoted) problem = `a quoted value is never closed. ${inchHint}`;
+    if (problem || record.some(v => v !== '')) records.push({ line, values: record, problem });
+    record = []; field = ''; quoted = false; problem = '';
   };
   text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
-    if (c === '\n') line++;
-    if (quoted) {
+    if (c === '\n') { endRecord(); line++; }
+    else if (quoted) {
       if (c !== '"') field += c;
       else if (text[i + 1] === '"') { field += '"'; i++; }
       else {
         quoted = false;
-        if (/^[^\S\n]*[^\s,]/.test(text.slice(i + 1, i + 50))) throw new Error(`Line ${start}: there is text after a closing double quote. ${inchHint}`);
+        if (/^[^\S\n]*[^\s,]/.test(text.slice(i + 1, i + 50))) problem = `there is text after a closing double quote. ${inchHint}`;
       }
     } else if (c === '"' && field.trim() === '') { quoted = true; field = ''; }   // an inch mark later in a value is just text
     else if (c === ',') { record.push(field.trim()); field = ''; }
-    else if (c === '\n') { endRecord(); start = line; }
     else field += c;
   }
-  if (quoted) throw new Error(`Line ${start}: a quoted value is never closed. ${inchHint}`);
   endRecord();
   return records;
 }
@@ -59,8 +60,13 @@ export function loadTests(text) {
     throw new Error(`The first line must be exactly: ${COLUMNS.join(',')}`);
   }
   const rows = [], errors = [], seen = new Map();
-  for (const { line, values } of records) {
+  const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);   // allows for time zones
+  for (const { line, values, problem } of records) {
     const problems = [];
+    if (problem) {
+      errors.push(`Line ${line}: ${problem}`);
+      continue;
+    }
     if (values.length !== COLUMNS.length) {
       errors.push(`Line ${line}: expected ${COLUMNS.length} values, found ${values.length}`);
       continue;
@@ -69,6 +75,7 @@ export function loadTests(text) {
     for (const c of ['suppressor', 'ammo', 'host', 'tester']) if (!row[c]) problems.push(`${c} is empty`);
     if (/[“”″]/.test(values.join())) problems.push('use a straight " for inches, not a curly one');
     if (!validDate(row.test_date)) problems.push('test_date must be a real date written YYYY-MM-DD, like 2026-08-14');
+    else if (row.test_date > tomorrow) problems.push('test_date is in the future');
     if (!validUrl(row.test_url)) problems.push('test_url must be a full link starting with https://');
 
     for (const position of ['ear', 'muzzle']) {

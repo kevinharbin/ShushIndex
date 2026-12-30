@@ -64,7 +64,11 @@ function saveView() {
   $('copy-link').hidden = $('reset-view').hidden = !new URL(viewUrl()).search;
   // short wait, because browsers limit how often the address can change
   clearTimeout(saving);
-  saving = setTimeout(() => history.replaceState(null, '', viewUrl()), 250);
+  saving = setTimeout(saveNow, 250);
+}
+function saveNow() {
+  clearTimeout(saving);
+  if (viewUrl() !== location.href) history.replaceState(null, '', viewUrl());
 }
 function openView() {
   filters.reset();   // some browsers refill the form on reload
@@ -113,7 +117,7 @@ function applyFilters() {
   $('show-results').textContent = `Show ${shown.length} ${shown.length === 1 ? 'test' : 'tests'}`;
   if (!shown.length) showEmpty(f, picked);
   const withScores = shown.filter(scored).length;
-  $('count').textContent = (shown.length < tests.length ? `${shown.length} of ${tests.length} tests` : `${tests.length} tests`)
+  $('count').textContent = (shown.length < tests.length ? `${shown.length} of ${tests.length} tests` : `${tests.length} ${tests.length === 1 ? 'test' : 'tests'}`)
     + (withScores < shown.length ? `, ${withScores} with scores` : '');
   const sources = [...new Set(shown.filter(scored).map(t => sourceOf(t.tester) ?? t.tester))];
   $('mixed').hidden = sources.length < 2;
@@ -123,6 +127,7 @@ function applyFilters() {
 }
 
 function showEmpty(f, picked) {
+  if (!tests.length) return $('empty').replaceChildren(el('p', {}, 'There are no tests to show.'));
   const parts = [
     f.q.trim() && `Search: “${f.q.trim()}”`,
     ...MULTI.map(k => picked[k].length && `${COLS.find(([c]) => c === k)[1]}: ${picked[k].join(' or ')}`),
@@ -560,7 +565,9 @@ function setup() {
     unpin();
     node.focus();
   });
-  addEventListener('hashchange', render);
+  // Back and forward switch between the table and graph but keep the filters, so the address has to catch up.
+  addEventListener('popstate', () => { render(); saveNow(); });   // hashchange doesn't fire if the filters differ too
+  addEventListener('pagehide', saveNow);   // leaving before the short wait is over
   let width = innerWidth;
   addEventListener('resize', () => {   // phones also resize when the address bar hides, which changes nothing here
     if (innerWidth === width) return;
