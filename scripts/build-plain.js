@@ -44,7 +44,7 @@ ${[...groups.get(name)].sort(byEar).map(line).join('\n')}
 const sources = [...new Set(rows.map(t => sourceOf(t.tester) ?? t.tester))];
 const about = 'Every suppressor sound test on ShushIndex with its scores, on one plain page that works without JavaScript.';
 writeFileSync(file('tests.html'), `<!DOCTYPE html>
-<!-- Made by scripts/build-plain.js. Don't edit it: changes here are overwritten. -->
+<!-- Made from data/tests.csv by scripts/build-plain.js. Don't edit it: changes here are overwritten. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
