@@ -29,6 +29,7 @@ const ALSO = [
   [/^\.300 BLK/, '.300 Blackout'],
   [/^\.300 Win Mag/, '300WM', '.300 Winchester Magnum'],
   [/^9mm/, '9x19mm', '9mm Luger', '9mm Parabellum'],
+  [/^\.45 ACP/, '.45 Auto'],
   [/^\.22 LR/, '.22 Long Rifle', 'Rimfire'],
   [/ SUB$/, 'Subsonic'],
   [/bolt action$/, 'Bolt gun'],

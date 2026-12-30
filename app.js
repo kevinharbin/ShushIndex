@@ -14,8 +14,8 @@ const COLS = [
 ];
 
 // Each ammo's place here picks its color (style.css) and shape (mark) on the graph, so add new ones
-// at the end. Ammo that isn't listed is drawn as "Other".
-const AMMO = ['5.56 NATO', '.308 Win', '.300 BLK SUB', '.300 Win Mag', '9mm SUB', '.22 LR'];
+// at the end, with a color and shape before the last ones, which are for "Other". Ammo that isn't listed is drawn as "Other".
+const AMMO = ['5.56 NATO', '.308 Win', '.300 BLK SUB', '.300 Win Mag', '9mm SUB', '.22 LR', '.45 ACP SUB'];
 const MULTI = ['ammo', 'host', 'tester'];   // filters that take several choices
 const WRAP = ['suppressor', 'host'];   // may take two lines
 
@@ -206,6 +206,7 @@ function mark(i, x, y, size = 1) {   // shape as well as color, so color is neve
     'M0-7L7 0L0 7L-7 0Z',
     'M-2.4-7h4.8v4.6H7v4.8H2.4V7h-4.8V2.4H-7v-4.8h4.6Z',
     'M0-8L2.2-2.8L7.8-2.4L3.5 1.2L4.8 6.7L0 3.8L-4.8 6.7L-3.5 1.2L-7.8-2.4L-2.2-2.8Z',
+    'M0 7L-7-5.5H7Z',
     'M-3.5-6h7L7 0L3.5 6h-7L-7 0Z',
   ][i];
   return svg('path', { d, class: `mark c${i}`, transform: `translate(${x} ${y}) scale(${size})` });
