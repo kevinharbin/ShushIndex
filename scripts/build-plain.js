@@ -77,6 +77,7 @@ writeFileSync(file('tests.html'), `<!DOCTYPE html>
 ${ammo.map(table).join('\n')}
 </main>
 ${footer}
+<script type="module" src="visits.js"></script>
 </body>
 </html>
 `);
