@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages search engines should find. Add new pages here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kevinharbin.github.io/ShushIndex/</loc></url>
+  <url><loc>https://kevinharbin.github.io/ShushIndex/help.html</loc></url>
+  <url><loc>https://kevinharbin.github.io/ShushIndex/how-to-use.html</loc></url>
+  <url><loc>https://kevinharbin.github.io/ShushIndex/methodology-silencer-summit.html</loc></url>
+  <url><loc>https://kevinharbin.github.io/ShushIndex/methodology.html</loc></url>
+  <url><loc>https://kevinharbin.github.io/ShushIndex/tests.html</loc></url>
+</urlset>
