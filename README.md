@@ -10,7 +10,7 @@ First post your data publicly, so anyone can check it: [how you can help](https:
 
 | Column | What goes in it |
 |---|---|
-| `suppressor` | Make and model, as the maker writes it, or `Bare muzzle`. Nicknames that search should also find, like YHM, go in `search.js` |
+| `suppressor` | Make and model, as the maker writes it, or `Bare muzzle`. Other words that search should also find, like YHM, `223` or `unsuppressed`, go in `ALSO` in `search.js`, where one rule covers every matching test |
 | `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB`. New ammo shows as "Other" on the graph until it is added to `AMMO` in `app.js` |
 | `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown. The table shows it under the ammo |
 | `host` | The gun it was tested on, spelled the same way as existing rows, with barrel length in inches, e.g. `AI-AX 20" bolt action` |

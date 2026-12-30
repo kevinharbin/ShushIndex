@@ -20,7 +20,8 @@ const MULTI = ['ammo', 'host', 'tester'];   // filters that take several choices
 const WRAP = ['suppressor', 'host'];   // may take two lines
 
 let tests = [], shown = [];
-let sort = { key: 'ear_score', dir: -1 };   // same as DEFAULT_SORT
+const DEFAULT_SORT = { key: 'test_date', dir: -1 };   // latest tests first
+let sort = { ...DEFAULT_SORT };
 let axisMax = 100;
 let zoom = { muzzle: null, ear: null };   // [lowest, highest] score on that graph axis, or null for all of it
 let picks = [];   // suppressors highlighted on the graph, numbered in the order they were picked
@@ -45,10 +46,9 @@ const oneSided = t => scored(t) && (t.ear_score === null || t.muzzle_score === n
 const scoreText = t => `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}${oneSided(t) ? '*' : ''}`;
 
 // The filters, sort and view are kept in the address, so a link reopens the same view.
-const DEFAULT_SORT = 'ear_score';
 function viewUrl() {
   const p = new URLSearchParams([...new FormData(filters)].filter(([, v]) => v.trim()));
-  if (sort.key !== DEFAULT_SORT || sort.dir !== firstDir(sort.key)) {
+  if (sort.key !== DEFAULT_SORT.key || sort.dir !== DEFAULT_SORT.dir) {
     p.set('sort', sort.key);
     p.set('order', sort.dir > 0 ? 'asc' : 'desc');
   }
@@ -92,18 +92,26 @@ function applyFilters() {
   const picked = Object.fromEntries(MULTI.map(k => [k, data.getAll(k)]));
   const found = searchFor(f.q);
   const atLeast = (value, min) => min === '' || (value !== null && value >= Number(min));
-  shown = tests.filter(t =>
+  const matching = tests.filter(t =>
     found(t.words) &&
-    MULTI.every(k => !picked[k].length || picked[k].includes(t[k])) &&
     (!f.from || t.test_date >= f.from) &&
     (!f.to || t.test_date <= f.to) &&
     atLeast(t.ear_score, f.ear) && atLeast(t.muzzle_score, f.muzzle));
+  const chosen = (t, k) => !picked[k].length || picked[k].includes(t[k]);
+  shown = matching.filter(t => MULTI.every(k => chosen(t, k)));
   for (const k of MULTI) {
+    // Gray out choices that have no tests with the other filters. Ticked ones can always be unticked.
+    const has = new Set(matching.filter(t => MULTI.every(o => o === k || chosen(t, o))).map(t => t[k]));
+    const menu = filters.querySelector(`[data-key=${k}]`);
+    for (const box of menu.querySelectorAll('input')) box.disabled = !box.checked && !has.has(box.value);
+    menu.querySelector('.hint').hidden = !menu.querySelector('input:disabled');
     const n = picked[k].length;
     filters.querySelector(`[data-key=${k}] b`).textContent = n > 1 ? `${n} selected` : picked[k][0] ?? 'All';
   }
   const active = ['ammo', 'host', 'tester', 'from', 'to', 'ear', 'muzzle'].filter(k => f[k]).length;
   $('more-filters').textContent = active ? `Filters (${active})` : 'Filters';
+  $('show-results').textContent = `Show ${shown.length} ${shown.length === 1 ? 'test' : 'tests'}`;
+  if (!shown.length) showEmpty(f, picked);
   const withScores = shown.filter(scored).length;
   $('count').textContent = (shown.length < tests.length ? `${shown.length} of ${tests.length} tests` : `${tests.length} tests`)
     + (withScores < shown.length ? `, ${withScores} with scores` : '');
@@ -114,14 +122,28 @@ function applyFilters() {
   saveView();
 }
 
+function showEmpty(f, picked) {
+  const parts = [
+    f.q.trim() && `Search: “${f.q.trim()}”`,
+    ...MULTI.map(k => picked[k].length && `${COLS.find(([c]) => c === k)[1]}: ${picked[k].join(' or ')}`),
+    f.from && `Tested from: ${f.from}`, f.to && `Tested to: ${f.to}`,
+    f.ear && `Min ear score: ${f.ear}`, f.muzzle && `Min muzzle score: ${f.muzzle}`,
+  ].filter(Boolean);
+  $('empty').replaceChildren(
+    el('p', {}, el('strong', {}, parts.length > 1 ? 'No tests match all of these:' : 'No tests match this:')),
+    el('ul', {}, ...parts.map(p => el('li', {}, p))),
+    el('p', {}, f.q.trim() ? 'Check the spelling, search for just part of the name, or use Reset view to start over.' : 'Remove one of them, or use Reset view to start over.'));
+}
+
 function render() {
-  const graph = location.hash === '#graph';
-  $('table-view').hidden = graph;
-  $('sorter').hidden = graph;
-  $('graph-view').hidden = !graph;
+  const graph = location.hash === '#graph', none = !shown.length;
+  $('empty').hidden = !none;
+  $('table-view').hidden = graph || none;
+  $('sorter').hidden = graph || none;
+  $('graph-view').hidden = !graph || none;
   $('show-table').setAttribute('aria-pressed', !graph);
   $('show-graph').setAttribute('aria-pressed', graph);
-  graph ? renderGraph() : renderTable();
+  if (!none) graph ? renderGraph() : renderTable();
 }
 
 const testLink = t => el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester);
@@ -147,7 +169,8 @@ function renderTable() {
   const { key, dir } = sort;
   $('sort-key').value = key;
   $('sort-dir').textContent = dir > 0 ? '↑' : '↓';
-  $('sort-dir').ariaLabel = dir > 0 ? 'Lowest first. Switch to highest first' : 'Highest first. Switch to lowest first';
+  const [low, high] = key === 'test_date' ? ['Oldest', 'Newest'] : ['Lowest', 'Highest'];
+  $('sort-dir').ariaLabel = dir > 0 ? `${low} first. Switch to ${high.toLowerCase()} first` : `${high} first. Switch to ${low.toLowerCase()} first`;
   const sorted = [...shown].sort((a, b) => {
     const value = t => (key === 'ammo' ? `${t.ammo} ${t.load}` : t[key]);
     const x = value(a), y = value(b);
@@ -166,7 +189,6 @@ function renderTable() {
     td.classList.toggle('blank', t[k] === null || t[k] === '');
     return td;
   }))));
-  if (!sorted.length) $('body').append(el('tr', {}, el('td', { colSpan: COLS.length }, 'No tests match these filters.')));
 }
 
 const slot = t => { const i = AMMO.indexOf(t.ammo); return i < 0 ? AMMO.length : i; };
@@ -367,7 +389,7 @@ function renderGraph() {
   s.append(
     svg('text', { x: (m.l + W - m.r) / 2, y: H - 38, 'text-anchor': 'middle' }, 'Muzzle score (higher = less hazard)'),
     svg('text', { transform: `translate(42 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher = less hazard)'));
-  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, outside ? 'All matching tests are outside the zoomed range.' : shown.length ? 'No matching tests have scores.' : 'No tests match these filters.'));
+  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, outside ? 'All matching tests are outside the zoomed range.' : 'No matching tests have scores.'));
 
   const stars = [];   // drawn last, so other marks can't cover them
   marks = points.map(({ t, muzzle, ear }) => {
@@ -397,21 +419,24 @@ function renderGraph() {
     const near = marks.reduce((a, b) => (a && dist(a) <= dist(b) ? a : b), null);
     return near && dist(near) < 24 ? near : null;
   };
-  const track = e => { const near = nearest(e); near ? showTip(near) : hideTip(); };
+  const track = e => { if (small.matches) return; const near = nearest(e); near ? showTip(near) : hideTip(); };
   s.addEventListener('pointermove', track);
   s.addEventListener('pointerdown', track);
   s.addEventListener('pointerleave', hideTip);
-  s.addEventListener('click', e => { const near = nearest(e); if (near) pin(near); });
+  s.addEventListener('click', e => { const near = nearest(e); near ? pin(near) : unpin(); });
   $('plot').prepend(s);
   placeGrips(W, H, m);
 }
 
-// Hovering shows a point's details. Clicking keeps them open until the next click elsewhere.
+// Hovering shows a point's details. Clicking keeps them open until the next click elsewhere. On phones
+// they go below the graph instead of over it, and stay until another part of the graph is tapped.
+const small = matchMedia('(max-width: 700px)');   // same as #tip in style.css
 function pin(p) {
   unpin();
   showTip(p);
   pinned = p;
   $('tip').classList.add('pinned');
+  if (small.matches) $('tip').scrollIntoView({ block: 'nearest' });
 }
 function unpin() {
   pinned = null;
@@ -444,21 +469,29 @@ function hideTip() {
   marks.forEach(o => o.node.classList.remove('on'));
 }
 
+function resetView() {
+  sort = { ...DEFAULT_SORT };
+  zoom = { muzzle: null, ear: null };
+  picks = [];
+  for (const box of $('highlight').querySelectorAll('[type=checkbox]')) box.checked = false;
+  filters.reset();   // redraws
+  $(location.hash === '#graph' ? 'show-graph' : 'show-table').focus();   // the button is about to be hidden
+}
+
 function setup() {
   for (const t of tests) t.words = searchable(t.suppressor, t.ammo, t.load, t.host);
   const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true });
   // Based on all tests, not the filtered ones, so filtering never moves a point.
   const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
   axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;
-  if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };
-  const startSort = { ...sort };
 
   setupHighlight(byName);
   for (const menu of filters.querySelectorAll('.multi')) {
     const { key } = menu.dataset;
     const values = [...new Set(tests.map(t => t[key]))].sort(byName);
     menu.querySelector('.options').append(...values.map(value =>
-      el('label', {}, el('input', { type: 'checkbox', name: key, value }), value)));
+      el('label', {}, el('input', { type: 'checkbox', name: key, value }), value)),
+      el('p', { className: 'hint', hidden: true }, 'Gray choices have no tests with your other filters.'));
   }
   const menus = [...document.querySelectorAll('.multi')];
   for (const menu of menus) {
@@ -502,13 +535,12 @@ function setup() {
       prompt('Copy this link:', viewUrl());
     }
   };
-  $('reset-view').onclick = () => {
-    sort = { ...startSort };
-    zoom = { muzzle: null, ear: null };
-    picks = [];
-    for (const box of $('highlight').querySelectorAll('[type=checkbox]')) box.checked = false;
-    filters.reset();   // redraws
-    $(location.hash === '#graph' ? 'show-graph' : 'show-table').focus();   // this button is about to be hidden
+  $('reset-view').onclick = resetView;
+  $('show-results').onclick = () => {
+    for (const menu of filters.querySelectorAll('.multi')) menu.open = false;
+    $('more-filters').click();
+    $('more-filters').focus({ preventScroll: true });
+    document.querySelector('.bar').scrollIntoView();
   };
   $('more-filters').onclick = () => {
     const open = filters.classList.toggle('open');
@@ -521,7 +553,7 @@ function setup() {
   filters.addEventListener('submit', e => e.preventDefault());
   $('show-table').onclick = () => { location.hash = 'table'; };
   $('show-graph').onclick = () => { location.hash = 'graph'; };
-  addEventListener('pointerdown', e => { if (pinned && !$('tip').contains(e.target)) unpin(); }, true);
+  addEventListener('pointerdown', e => { if (pinned && !small.matches && !$('tip').contains(e.target)) unpin(); }, true);
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !pinned) return;
     const { node } = pinned;
@@ -529,7 +561,12 @@ function setup() {
     node.focus();
   });
   addEventListener('hashchange', render);
-  addEventListener('resize', () => { if (location.hash === '#graph') renderGraph(); });
+  let width = innerWidth;
+  addEventListener('resize', () => {   // phones also resize when the address bar hides, which changes nothing here
+    if (innerWidth === width) return;
+    width = innerWidth;
+    if (location.hash === '#graph' && shown.length) renderGraph();
+  });
   applyFilters();
 }
 
@@ -547,5 +584,6 @@ try {
   if (errors.length) showErrors('Some rows in data/tests.csv were skipped:', errors);
   setup();
 } catch (e) {
+  $('empty').hidden = true;
   showErrors('The test data could not be loaded.', [e.message]);
 }

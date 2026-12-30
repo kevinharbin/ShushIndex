@@ -38,7 +38,7 @@
     <label>Tested to <input type="date" name="to"></label>
     <label>Min ear score <input type="number" name="ear" min="0" max="100" step="any"></label>
     <label>Min muzzle score <input type="number" name="muzzle" min="0" max="100" step="any"></label>
-    <button type="reset">Clear filters</button>
+    <button type="button" id="show-results" class="phone">Show tests</button>
   </form>
 
   <div class="bar">
@@ -49,7 +49,7 @@
     <p id="count" aria-live="polite"></p>
     <button type="button" id="copy-link" hidden title="Copy a link to this view, with its filters and sorting">Copy link</button>
     <button type="button" id="reset-view" hidden title="Clear the filters, sorting, zoom and highlights">Reset view</button>
-    <div id="sorter" class="phone">
+    <div id="sorter" class="phone" hidden>
       <label for="sort-key">Sort by</label>
       <select id="sort-key"></select>
       <button type="button" id="sort-dir"></button>
@@ -58,7 +58,9 @@
 
   <p id="mixed" hidden><span class="desktop">These tests come from sources with different methods (<span id="mixed-names"></span>). Use caution comparing across them.</span><span class="phone">Sources use different methods, so compare with caution.</span> <a href="methodology.html#sources">See the methods</a></p>
 
-  <section id="table-view" aria-label="Table">
+  <div id="empty" class="note"><p class="loading">Loading tests…</p></div>
+
+  <section id="table-view" aria-label="Table" hidden>
     <div class="scroll">
       <table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table>
     </div>
@@ -72,7 +74,7 @@
     </div>
     <ul id="legend" aria-label="Ammo"></ul>
     <div id="plot"><div id="tip" role="status" hidden></div></div>
-    <p class="hint">Click or tap a point to keep its details open, with a link to the test.</p>
+    <p class="hint">Click or tap a point for its details and a link to the test.</p>
     <p id="zoomed" class="hint" hidden><span id="outside"></span> <button type="button" id="reset-zoom">Reset zoom</button></p>
     <p id="star-note" class="hint" hidden>* Tested at only one position, ear or muzzle. The graph uses that score for both.</p>
     <p id="unplotted" class="hint"></p>
