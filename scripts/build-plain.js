@@ -68,8 +68,8 @@ writeFileSync(file('tests.html'), `<!DOCTYPE html>
 <body>
 <header>
   <h1>ShushIndex: all tests</h1>
-  <p>${count(rows.length)}, grouped by ammo, with the highest ear score first. Scores run from 0 to 100, and higher means less modeled hearing hazard. Use caution when extrapolating from these tests to other guns, ammo or places.</p>
-  <p class="nav"><a href="./">Search, filters and graph</a> (needs JavaScript) · <a href="how-to-use.html">How to use</a> · <a href="methodology.html">Methodology</a> · <a href="help.html">How you can help</a></p>
+  <p>${count(rows.length)}, grouped by ammo, with the highest ear score first. Scores run from 0 to 100, and higher means less modeled hearing hazard. Use caution when extrapolating from these tests to other guns, ammo, or places.</p>
+  <p class="nav"><a href="./">Search, filters, and graph</a> (needs JavaScript) · <a href="how-to-use.html">How to use</a> · <a href="methodology.html">Methodology</a> · <a href="help.html">How you can help</a></p>
 </header>
 <main id="table-view">
   <p>Jump to: ${ammo.map(name => `<a href="#${id(name)}">${esc(name)}</a>`).join(' · ')}</p>

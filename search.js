@@ -3,7 +3,7 @@
 // find "Surefire SOCOM556-RC2".
 
 // Hidden search terms: other words people type for the same thing. Each rule covers every test whose
-// suppressor, ammo, load or host matches it, including ones added later. The page never shows them.
+// suppressor, ammo, load, or host matches it, including ones added later. The page never shows them.
 const ALSO = [
   [/^Bare muzzle$/, 'Unsuppressed', 'No suppressor', 'No silencer'],
   [/^AAC /, 'Advanced Armament'],

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShushIndex: compare suppressor sound tests</title>
 <meta name="google-site-verification" content="T6YqggxTWXuN2KoO2D4Z43BVjAVCEqNmqZYnvdAQ69M">
-<meta name="description" content="Compare hundreds of suppressor (silencer) sound tests for 5.56, .308, .300 Blackout, 9mm and .22 LR. Search, sort and graph hearing hazard scores at the ear and muzzle.">
+<meta name="description" content="Compare hundreds of suppressor (silencer) sound tests for 5.56, .308, .300 Blackout, 9mm, and .22 LR. Search, sort, and graph hearing hazard scores at the ear and muzzle.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ShushIndex">
 <meta property="og:title" content="ShushIndex: suppressor sound tests, scored the same way">
-<meta property="og:description" content="Compare hundreds of suppressor (silencer) sound tests for 5.56, .308, .300 Blackout, 9mm and .22 LR. Search, sort and graph hearing hazard scores at the ear and muzzle.">
+<meta property="og:description" content="Compare hundreds of suppressor (silencer) sound tests for 5.56, .308, .300 Blackout, 9mm, and .22 LR. Search, sort, and graph hearing hazard scores at the ear and muzzle.">
 <meta property="og:url" content="https://kevinharbin.github.io/ShushIndex/">
 <meta property="og:image" content="https://kevinharbin.github.io/ShushIndex/preview.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <body>
 <header>
   <h1>ShushIndex</h1>
-  <p>Suppressor sound tests from different sources, scored the same way from <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> results at the shooter’s ear and at the muzzle. Scores run from 0 to 100, and higher means less modeled hearing hazard. Use caution when extrapolating from these tests to other guns, ammo or places.</p>
+  <p>Suppressor sound tests from different sources, scored the same way from <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> results at the shooter’s ear and at the muzzle. Scores run from 0 to 100, and higher means less modeled hearing hazard. Use caution when extrapolating from these tests to other guns, ammo, or places.</p>
   <p class="nav"><a href="how-to-use.html">How to use</a> · <a href="methodology.html">Methodology</a> · <a href="help.html">How you can help</a></p>
 </header>
 <main>
@@ -49,7 +49,7 @@
     </div>
     <p id="count" aria-live="polite"></p>
     <button type="button" id="copy-link" hidden title="Copy a link to this view, with its filters and sorting">Copy link</button>
-    <button type="button" id="reset-view" hidden title="Clear the filters, sorting, zoom and highlights">Reset view</button>
+    <button type="button" id="reset-view" hidden title="Clear the filters, sorting, zoom, and highlights">Reset view</button>
     <div id="sorter" class="phone" hidden>
       <label for="sort-key">Sort by</label>
       <select id="sort-key"></select>
@@ -59,7 +59,7 @@
 
   <p id="mixed" hidden><span class="desktop">These tests come from sources with different methods (<span id="mixed-names"></span>). Use caution comparing across them.</span><span class="phone">Sources use different methods, so compare with caution.</span> <a href="methodology.html#sources">See the methods</a></p>
 
-  <div id="empty" class="note"><noscript><p>Search, filters and the graph need JavaScript. Without it, <a href="tests.html">see all tests and scores on one plain page</a>.</p><style>.loading, #filters, .bar { display: none; } #empty { animation: none !important; }</style></noscript><p class="loading">Loading tests…</p></div>
+  <div id="empty" class="note"><noscript><p>Search, filters, and the graph need JavaScript. Without it, <a href="tests.html">see all tests and scores on one plain page</a>.</p><style>.loading, #filters, .bar { display: none; } #empty { animation: none !important; }</style></noscript><p class="loading">Loading tests…</p></div>
 
   <section id="table-view" aria-label="Table" hidden>
     <div class="scroll">
@@ -89,10 +89,10 @@
   </details>
   <p class="hint"><a href="tests.html">All tests on one plain page</a>, for printing or browsers without JavaScript.</p>
 </main>
-<footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo and test conditions affect results, so <a href="how-to-use.html">read the test conditions</a>.
+<footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo, and test conditions affect results, so <a href="how-to-use.html">read the test conditions</a>.
   <br>Data sources:
   <ul>
-    <li><a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a> and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). ShushIndex calculated the AHUs from TBAC’s recordings.</li>
+    <li><a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a>, and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). ShushIndex calculated the AHUs from TBAC’s recordings.</li>
     <li><a href="https://x.com/op_industries_/status/2040845190714249523">OpenPew</a>, which published its own AHUs.</li>
   </ul>
   Scores are ShushIndex’s own calculations. ShushIndex is not affiliated with these sources.

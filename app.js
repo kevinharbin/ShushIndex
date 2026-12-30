@@ -45,7 +45,7 @@ const scored = t => t.ear_score !== null || t.muzzle_score !== null;
 const oneSided = t => scored(t) && (t.ear_score === null || t.muzzle_score === null);
 const scoreText = t => `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}${oneSided(t) ? '*' : ''}`;
 
-// The filters, sort and view are kept in the address, so a link reopens the same view.
+// The filters, sort, and view are kept in the address, so a link reopens the same view.
 function viewUrl() {
   const p = new URLSearchParams([...new FormData(filters)].filter(([, v]) => v.trim()));
   if (sort.key !== DEFAULT_SORT.key || sort.dir !== DEFAULT_SORT.dir) {
@@ -60,7 +60,7 @@ function viewUrl() {
 }
 let saving;
 function saveView() {
-  // nothing to share or reset until something is filtered, sorted, zoomed or highlighted
+  // nothing to share or reset until something is filtered, sorted, zoomed, or highlighted
   $('copy-link').hidden = $('reset-view').hidden = !new URL(viewUrl()).search;
   // short wait, because browsers limit how often the address can change
   clearTimeout(saving);

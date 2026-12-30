@@ -10,7 +10,7 @@ First post your data publicly, so anyone can check it: [how you can help](https:
 
 | Column | What goes in it |
 |---|---|
-| `suppressor` | Make and model, as the maker writes it, or `Bare muzzle`. Other words that search should also find, like YHM, `223` or `unsuppressed`, go in `ALSO` in `search.js`, where one rule covers every matching test |
+| `suppressor` | Make and model, as the maker writes it, or `Bare muzzle`. Other words that search should also find, like YHM, `223`, or `unsuppressed`, go in `ALSO` in `search.js`, where one rule covers every matching test |
 | `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB`. New ammo shows as "Other" on the graph until it is added to `AMMO` in `app.js` |
 | `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown. The table shows it under the ammo |
 | `host` | The gun it was tested on, spelled the same way as existing rows, with barrel length in inches, e.g. `AI-AX 20" bolt action` |
@@ -44,11 +44,11 @@ Adding a source is the site owner's job, before merging the first tests from a n
 
 The Silencer Summit rows come from the [2024 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2024/), [2025 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2025/) and [2026 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2026/), by Thunder Beast Arms Corporation (TBAC), using its [consolidated list](https://thunderbeastarms.com/sound/consolidated/). The `tester` column names the year each test came from. Bare muzzle tests are included for comparison.
 
-TBAC lets anyone use its raw data (the numbers, the CSV file and the waveform files) if it is footnoted to the Silencer Summit it came from. Keep that credit if you reuse this data. TBAC's pages, text and graphs are copyrighted and may not be reproduced without its written permission, so don't add them here; link to them instead. ShushIndex is not affiliated with TBAC.
+TBAC lets anyone use its raw data (the numbers, the CSV file, and the waveform files) if it is footnoted to the Silencer Summit it came from. Keep that credit if you reuse this data. TBAC's pages, text, and graphs are copyrighted and may not be reproduced without its written permission, so don't add them here; link to them instead. ShushIndex is not affiliated with TBAC.
 
 TBAC doesn't publish AHAAH results. ShushIndex calculates them from TBAC's recordings, and [methodology-silencer-summit.html](https://kevinharbin.github.io/ShushIndex/methodology-silencer-summit.html) explains how.
 
-`ammo`, `load` and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
+`ammo`, `load`, and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
 
 | TBAC code | `ammo` | `host` | `load` | Tests from |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ TBAC doesn't publish AHAAH results. ShushIndex calculates them from TBAC's recor
 | `.308-20BA` | .308 Win | AI-AX 20" bolt action | M118LR | 2024, 2025, 2026 |
 | `9mm-PS` | 9mm SUB | Canik METE SFX pistol | Ammo Inc Stelth 165gr | 2024, 2025, 2026 |
 
-Three 2024 Allen Engineering tests (AEM5 30K, AEM5-30 and M24) have the host `Allen Engineering 20" bolt action`. TBAC lists no length or weight for them, which its host notes say means they were shot on Allen Engineering's own gun of the same type and barrel length.
+Three 2024 Allen Engineering tests (AEM5 30K, AEM5-30, and M24) have the host `Allen Engineering 20" bolt action`. TBAC lists no length or weight for them, which its host notes say means they were shot on Allen Engineering's own gun of the same type and barrel length.
 
 Names follow the maker's own spelling where it could be confirmed, and TBAC's otherwise. Where TBAC used one name for two versions of a suppressor, its listed weight and the maker's specs show which one it was: the 2025 FPM Dirty Dachshund tests are the stainless one (`SS`), and the 2026 W.T.F. Jackalope on 5.56 NATO is the titanium .224.
 
@@ -83,7 +83,7 @@ Names follow the maker's own spelling where it could be confirmed, and TBAC's ot
 
 - Scores use the warned result and the 500 limit.
 - Scores are calculated when the page loads and never stored in the data.
-- There is no correction for host or ammo. A score describes the combination tested, so use caution when extrapolating to other guns, ammo or places. The 9mm tests in particular use a subsonic load, so a more common 9mm load would probably score lower.
+- There is no correction for host or ammo. A score describes the combination tested, so use caution when extrapolating to other guns, ammo, or places. The 9mm tests in particular use a subsonic load, so a more common 9mm load would probably score lower.
 
 The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/ShushIndex/methodology.html) and the method page for each source.
 
