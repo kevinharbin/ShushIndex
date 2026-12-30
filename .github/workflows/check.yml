@@ -13,4 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm run check
+      - name: Check every line of data/tests.csv
+        run: npm run check
+      - name: Make sure bad lines are still caught
+        if: always()
+        run: npm test

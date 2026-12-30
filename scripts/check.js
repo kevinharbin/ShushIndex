@@ -1,8 +1,16 @@
 // Checks data/tests.csv and prints the recalculated scores. Run: npm run check
 import { readFileSync } from 'node:fs';
+import { relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadTests, sourceOf } from '../data.js';
 
-const file = process.argv[2] ?? new URL('../data/tests.csv', import.meta.url);
+const file = process.argv[2] ?? fileURLToPath(new URL('../data/tests.csv', import.meta.url));
+
+// On GitHub, an error is shown on the line it's about in the pull request.
+function report(message) {
+  const line = /^Line (\d+): /.exec(message)?.[1] ?? 1;
+  console.error(process.env.GITHUB_ACTIONS ? `::error file=${relative('', file)},line=${line}::${message}` : message);
+}
 try {
   const notes = [];   // things for the site's owner to do, which don't fail the check
   const { rows, errors } = loadTests(readFileSync(file, 'utf8'));
@@ -16,10 +24,10 @@ try {
     ear: show(r.ear_score), muzzle: show(r.muzzle_score),
   })));
   for (const n of notes) console.log(process.env.GITHUB_ACTIONS ? `::warning::${n}` : n);
-  for (const e of errors) console.error(process.env.GITHUB_ACTIONS ? `::error::${e}` : e);
+  errors.forEach(report);
   console.log(`${rows.length} valid (${scored.length} with scores), ${errors.length} with errors`);
   if (errors.length) process.exitCode = 1;
 } catch (e) {
-  console.error(e.message);
+  report(e.message);
   process.exitCode = 1;
 }

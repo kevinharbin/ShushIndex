@@ -22,7 +22,7 @@ First post your data publicly, so anyone can check it: [how you can help](https:
 
 Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. If only one position has results, the graph uses that score for both and marks the test with an asterisk. Put a value in double quotes if it contains a comma or an inch mark, and write the inch mark twice: `"AI-AX 20"" bolt action"`. Spreadsheet programs do this for you. Other conditions belong in the linked test.
 
-Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically. A new tester's name shows a reminder to add it as a source, but doesn't fail the check.
+Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically. A bad line fails the check and is marked in the pull request, with what to fix. A new tester's name shows a reminder to add it as a source, but doesn't fail the check.
 
 ## Sources
 
@@ -110,6 +110,12 @@ Check the data and print the scores (needs Node.js, nothing to install):
 
 ```bash
 npm run check
+```
+
+Make sure the check still catches bad lines, after changing `data.js` or `scripts/check.js`:
+
+```sh
+npm test
 ```
 
 View the page at http://localhost:8000:
