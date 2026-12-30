@@ -63,6 +63,10 @@ writeFileSync(file('tests.html'), `<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ShushIndex, with a graph of ear scores against muzzle scores">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All tests - ShushIndex">
+<meta name="twitter:description" content="${about}">
+<meta name="twitter:image" content="https://kevinharbin.github.io/ShushIndex/preview.png">
+<meta name="twitter:image:alt" content="ShushIndex, with a graph of ear scores against muzzle scores">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
