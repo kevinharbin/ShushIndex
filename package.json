@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node scripts/check.js",
+    "build": "node scripts/build-plain.js",
     "test": "node --test scripts/check.test.js"
   }
 }

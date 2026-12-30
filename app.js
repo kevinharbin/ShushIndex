@@ -593,4 +593,5 @@ try {
 } catch (e) {
   $('empty').hidden = true;
   showErrors('The test data could not be loaded.', [e.message]);
+  $('errors').append(el('p', {}, el('a', { href: 'tests.html' }, 'See all tests on one plain page')));
 }

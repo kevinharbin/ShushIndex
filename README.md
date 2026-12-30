@@ -126,4 +126,6 @@ python3 -m http.server
 
 ## Publish
 
-In the repository's Settings, open Pages, choose "Deploy from a branch", then `main` and `/ (root)`. There is no build step.
+In the repository's Settings, open Pages, choose "Deploy from a branch", then `main` and `/ (root)`. The main page has no build step.
+
+`tests.html` is a plain page with every test and score, for browsers without JavaScript. The "Check test data" Action rebuilds and commits it when a change to `main` passes the checks, so don't edit it or include it in a pull request. To build it yourself, run `npm run build`.
