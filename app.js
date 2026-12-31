@@ -5,6 +5,7 @@ import { searchable, searchFor } from './search.js';
 const $ = id => document.getElementById(id);
 const filters = $('filters');
 const fmt = s => (s === null ? '–' : s.toFixed(1));
+const count = n => `${n} ${n === 1 ? 'test' : 'tests'}`;
 
 const COLS = [
   ['suppressor', 'Suppressor'], ['ear_score', 'Ear score', 'score'], ['muzzle_score', 'Muzzle score', 'score'],
@@ -114,10 +115,10 @@ function applyFilters() {
   }
   const active = ['ammo', 'host', 'tester', 'from', 'to', 'ear', 'muzzle'].filter(k => f[k]).length;
   $('more-filters').textContent = active ? `Filters (${active})` : 'Filters';
-  $('show-results').textContent = `Show ${shown.length} ${shown.length === 1 ? 'test' : 'tests'}`;
+  $('show-results').textContent = `Show ${count(shown.length)}`;
   if (!shown.length) showEmpty(f, picked);
   const withScores = shown.filter(scored).length;
-  $('count').textContent = (shown.length < tests.length ? `${shown.length} of ${tests.length} tests` : `${tests.length} ${tests.length === 1 ? 'test' : 'tests'}`)
+  $('count').textContent = (shown.length < tests.length ? `${shown.length} of ${tests.length} tests` : count(tests.length))
     + (withScores < shown.length ? `, ${withScores} with scores` : '');
   const sources = [...new Set(shown.filter(scored).map(t => sourceOf(t.tester) ?? t.tester))];
   $('mixed').hidden = sources.length < 2;
@@ -187,10 +188,9 @@ function renderTable() {
     on ? th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort');
     th.querySelector('span').textContent = on ? (dir > 0 ? '\u00a0↑' : '\u00a0↓') : '';
   }
-  $('body').replaceChildren(...sorted.map(t => el('tr', {}, ...COLS.map(([k, label, type]) => {
+  $('body').replaceChildren(...sorted.map(t => el('tr', {}, ...COLS.map(([k, , type]) => {
     const td = cell(t, k, type);
     td.dataset.key = k;
-    td.dataset.label = label;
     td.classList.toggle('blank', t[k] === null || t[k] === '');
     return td;
   }))));
@@ -327,7 +327,7 @@ function renderPicks(points) {
   $('picks').replaceChildren(...picks.map((name, i) => {
     const n = points.filter(p => pickOf(p.t) === i).length;
     const button = el('button', { type: 'button', title: 'Remove highlight' },
-      el('strong', {}, i + 1), ` ${name} `, el('span', {}, n ? `${n} ${n === 1 ? 'test' : 'tests'}` : 'none in this view'), el('span', { ariaHidden: 'true' }, ' ×'));
+      el('strong', {}, i + 1), ` ${name} `, el('span', {}, n ? count(n) : 'none in this view'), el('span', { ariaHidden: 'true' }, ' ×'));
     button.setAttribute('aria-label', `${button.textContent.replace(' ×', '')}. Remove highlight`);
     button.onclick = () => { pick(name, false); ($('picks').querySelector('button') ?? $('highlight').querySelector('summary')).focus(); };
     return el('li', {}, button);

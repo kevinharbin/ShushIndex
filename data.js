@@ -14,7 +14,7 @@ export const sourceOf = tester => SOURCES.find(([, names]) => names.test(tester)
 
 // Each test is one line, even inside quotes, so a missing quote costs that line and not the whole file.
 // A record that can't be read has a problem instead of being usable.
-export function parseCsv(text) {
+function parseCsv(text) {
   const records = [];
   let record = [], field = '', quoted = false, line = 1, problem = '';
   const inchHint = 'Inside double quotes, write an inch mark twice, like "AI-AX 20"" bolt action"';
