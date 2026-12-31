@@ -95,7 +95,7 @@ function applyFilters() {
   const data = new FormData(filters);
   const f = Object.fromEntries(data);
   const picked = Object.fromEntries(MULTI.map(k => [k, data.getAll(k)]));
-  const found = searchFor(f.q);
+  const found = searchFor(f.q, tests.map(t => t.words));
   const atLeast = (value, min) => min === '' || (value !== null && value >= Number(min));
   const matching = tests.filter(t =>
     found(t.words) &&
@@ -310,7 +310,7 @@ function setupHighlight(byName) {
   const none = el('p', { className: 'hint', hidden: true }, 'No suppressors match.');
   menu.querySelector('.options').append(...labels, none);
   find.oninput = () => {
-    const found = searchFor(find.value);
+    const found = searchFor(find.value, words);
     labels.forEach((label, i) => { label.hidden = !found(words[i]); });
     none.hidden = labels.some(label => !label.hidden);
   };

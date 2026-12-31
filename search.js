@@ -47,17 +47,38 @@ function index(text) {
     starts.push(at);
     at += part.length;
   }
-  return { flat: squash(text), starts };
+  return { text, flat: squash(text), starts };
 }
 
+// The suppressor's name goes first.
 export function searchable(...texts) {
   const also = texts.flatMap(t => ALSO.filter(([name]) => name.test(t)).flatMap(([, ...others]) => others));
   return [...texts.map(index), ...also.map(text => ({ ...index(text), hidden: true }))];
 }
 
-export function searchFor(query) {
+// A letter or number in a name, as in "Theorem S" or "Banish 30", also starts words like "SUB" and
+// ".300 BLK". So when it is a whole word in some matching name, only those names are found.
+const asWritten = name => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+function inName(name, word, before) {
+  const parts = asWritten(name);
+  return parts.some((part, i) => part === word &&
+    // a number has to follow the word typed before it, so "Canik 9" still finds every 9mm test on a Canik
+    (/\p{L}/u.test(word) || parts.slice(0, i).join('').endsWith(before)));
+}
+
+// Takes what was typed and everything it could find, and returns a test for each of those.
+export function searchFor(query, entries = []) {
   const words = query.split(/\s+/).map(squash).filter(Boolean);
   const short = w => /^\d{1,2}$/.test(w);   // too short for the hidden terms: "45" would find every "5.56x45mm"
-  return entry => words.every(w => entry.some(({ flat, starts, hidden }) =>
+  let found = entry => words.every(w => entry.some(({ flat, starts, hidden }) =>
     !(hidden && short(w)) && starts.some(i => flat.startsWith(w, i))));
+  words.forEach((w, i) => {
+    if (words.length < 2 || !(short(w) || /^\p{L}$/u.test(w))) return;
+    const before = found, narrower = entry => before(entry) && inName(entry[0].text, w, words[i - 1] ?? '');
+    if (entries.some(narrower)) found = narrower;
+  });
+  // A complete name finds that name and longer ones that include it, not a "Flow 762" tested on 5.56.
+  const whole = words.join(''), before = found;
+  if (entries.some(([name]) => name.flat === whole)) found = entry => before(entry) && entry[0].flat.includes(whole);
+  return found;
 }
