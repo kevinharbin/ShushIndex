@@ -74,7 +74,7 @@ function saveNow() {
 function openView() {
   filters.reset();   // some browsers refill the form on reload
   const p = new URLSearchParams(location.search);
-  if (!tests.some(t => t.ammo === '9mm')) for (const v of p.getAll('ammo')) if (v === '9mm') p.append('ammo', '9mm SUB');   // links shared before the 9mm tests were relabelled
+  if (!tests.some(t => t.ammo === '9mm')) for (const v of p.getAll('ammo')) if (v === '9mm') p.append('ammo', '9mm SUB');   // links shared before the 9mm tests were relabeled
   for (const field of filters.querySelectorAll('input')) {
     if (field.type === 'checkbox') field.checked = p.getAll(field.name).includes(field.value);
     else field.value = p.get(field.name) ?? '';
