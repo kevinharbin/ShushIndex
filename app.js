@@ -10,8 +10,8 @@ const count = n => `${n} ${n === 1 ? 'test' : 'tests'}`;
 const COLS = [
   ['suppressor', 'Suppressor'], ['ear_score', 'Ear score', 'score'], ['muzzle_score', 'Muzzle score', 'score'],
   ['ammo', 'Ammo'], ['host', 'Host'], ['test_date', 'Test date'], ['tester', 'Tester'],
-  ['ear_unwarned', 'Ear unwarned', 'ahu'], ['ear_warned', 'Ear warned', 'ahu'],
-  ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
+  ['ear_unwarned', 'Ear unwarned', 'aru'], ['ear_warned', 'Ear warned', 'aru'],
+  ['muzzle_unwarned', 'Muzzle unwarned', 'aru'], ['muzzle_warned', 'Muzzle warned', 'aru'],
 ];
 
 // Each ammo's place here picks its color (style.css) and shape (mark) on the graph, so add new ones
@@ -158,7 +158,7 @@ function cell(t, k, type) {
   if (k === 'ammo') return el('td', { className: 'wrap ammo' }, t.ammo, t.load && el('span', { className: 'load' }, t.load));
   if (k === 'tester') return el('td', { className: 'wrap tester' }, testLink(t));
   if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
-  if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : t[k].toFixed(2));
+  if (type === 'aru') return el('td', { className: 'num' }, t[k] === null ? '–' : t[k].toFixed(2));
   return el('td', { className: WRAP.includes(k) ? `wrap ${k}` : '' }, t[k] || '–');
 }
 

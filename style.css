@@ -188,9 +188,9 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
   td.blank:not(.score) { display: none; }
   .load { display: inline; }
   .load::before, td[data-key=host]::before, td[data-key=test_date]::before, td[data-key=tester]::before { content: " · "; }
-  /* the AHU numbers get a line for each position */
-  td[data-key=ear_unwarned]::before { content: "\a Ear AHU: "; white-space: pre; }
-  td[data-key=muzzle_unwarned]::before { content: "\a Muzzle AHU: "; white-space: pre; }
+  /* the ARU numbers get a line for each position */
+  td[data-key=ear_unwarned]::before { content: "\a Ear ARU: "; white-space: pre; }
+  td[data-key=muzzle_unwarned]::before { content: "\a Muzzle ARU: "; white-space: pre; }
   td[data-key$=_unwarned]::after { content: " unwarned, "; }
   td[data-key$=_warned]::after { content: " warned"; }
 }

@@ -37,7 +37,7 @@ const BAD = [
   ['only one of unwarned and warned', swap('25.10', ''), /ear needs both/],
   ['zero', swap('3.20', '0'), /ear_warned must be a plain number above 0/],
   ['negative number', swap('6.10', '-6.10'), /muzzle_warned must be a plain number above 0/],
-  ['number with units', swap('25.10', '25.10 AHU'), /ear_unwarned must be a plain number above 0/],
+  ['number with units', swap('25.10', '25.10 ARU'), /ear_unwarned must be a plain number above 0/],
   ['number with a thousands comma', swap('25.10', '"1,025.10"'), /ear_unwarned must be a plain number above 0/],
 ];
 for (const [name, line, message] of BAD) {

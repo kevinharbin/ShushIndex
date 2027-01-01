@@ -13,7 +13,7 @@
 // =MAX(0, MIN(100, 10 * LN(500/B2) - 10))
 
 export function score(unwarned, warned) {
-  const LIMIT = 500;                // most AHU in 24 hours, for occasional exposure
+  const LIMIT = 500;                // most ARU in 24 hours, for occasional exposure
   const shots = LIMIT / warned;     // shots before reaching the limit
   return Math.max(0, Math.min(100, 10 * Math.log(shots) - 10));
 }

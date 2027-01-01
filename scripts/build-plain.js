@@ -77,7 +77,7 @@ writeFileSync(file('tests.html'), `<!DOCTYPE html>
 </header>
 <main id="table-view">
   <p>Jump to: ${ammo.map(name => `<a href="#${id(name)}">${esc(name)}</a>`).join(' · ')}</p>
-  <p class="hint">Each tester’s name links to the original test. The unwarned and warned columns are average hazard units (AHU) from <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a>, where lower means less hazard. A dash means there are no results.${sources.length > 1 ? ` These tests come from sources with different methods (${esc(sources.join(', '))}), so use caution comparing across them. <a href="methodology.html#sources">See the methods</a>` : ''}</p>
+  <p class="hint">Each tester’s name links to the original test. The unwarned and warned columns are averages in auditory risk units (ARU) from <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a>, where lower means less hazard. A dash means there are no results.${sources.length > 1 ? ` These tests come from sources with different methods (${esc(sources.join(', '))}), so use caution comparing across them. <a href="methodology.html#sources">See the methods</a>` : ''}</p>
 ${ammo.map(table).join('\n')}
 </main>
 ${footer}

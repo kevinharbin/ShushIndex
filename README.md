@@ -97,8 +97,8 @@ The equation is defined once, in [`formula.js`](formula.js). Edit it, commit, an
 
 How it works:
 
-- **Shot count.** 500 divided by the warned result. 500 AHU in 24 hours is the AHAAH limit for occasional exposure, meaning no more than once a week.
-- **Scale.** Logarithmic. Halving the AHU adds about 7 points, wherever the test sits on the scale. About 3 shots scores 0 and about 60,000 scores 100.
+- **Shot count.** 500 divided by the warned result. 500 ARU in 24 hours is the AHAAH limit for occasional exposure, meaning no more than once a week.
+- **Scale.** Logarithmic. Halving the ARU adds about 7 points, wherever the test sits on the scale. About 3 shots scores 0 and about 60,000 scores 100.
 - **Unwarned results** are recorded and shown but don't affect the score.
 - **Same equation everywhere.** Ear and muzzle, and every caliber, are scored the same way.
 

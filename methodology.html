@@ -30,30 +30,30 @@
   <p>Every score starts with a result from <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a>, the U.S. Army’s model of hearing hazard. The tests come from different sources, and each source has its own way of recording shots and getting those results. The step from result to score is the same for all of them.</p>
 </header>
 <main>
-  <h2>What an AHU is</h2>
-  <p><a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a>, the Auditory Hazard Assessment Algorithm for Humans, models how a loud, short sound moves through the ear and how much strain it puts on the inner ear. The result is in auditory hazard units (AHU), which the program itself labels ARU. Lower means less hazard. Each shot gets two results:</p>
+  <h2>What an ARU is</h2>
+  <p><a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a>, the Auditory Hazard Assessment Algorithm for Humans, models how a loud, short sound moves through the ear and how much strain it puts on the inner ear. The result is in auditory risk units (ARU). You may also see them called auditory hazard units (AHU), which are the same thing. Lower means less hazard. Each shot gets two results:</p>
   <ul>
     <li><strong>Unwarned:</strong> the ear’s protective muscle reflex starts only when the shot arrives.</li>
     <li><strong>Warned:</strong> the listener expects the shot, so the reflex is already active.</li>
   </ul>
 
-  <h2 id="sources">Where the AHUs come from</h2>
-  <p>Either the tester publishes AHUs, or ShushIndex calculates them from the tester’s recordings. Each source has its own method:</p>
+  <h2 id="sources">Where the ARUs come from</h2>
+  <p>Either the tester publishes ARUs, or ShushIndex calculates them from the tester’s recordings. Each source has its own method:</p>
   <div class="scroll">
     <table class="plain rules">
-      <thead><tr><th scope="col">Source</th><th scope="col">AHUs calculated by</th><th scope="col">Method</th></tr></thead>
+      <thead><tr><th scope="col">Source</th><th scope="col">ARUs calculated by</th><th scope="col">Method</th></tr></thead>
       <tbody>
         <tr><td>Silencer Summit<span class="load">2024, 2025, and 2026, run by Thunder Beast Arms (TBAC)</span></td><td>ShushIndex, from TBAC’s recordings</td><td><a href="methodology-silencer-summit.html">Silencer Summit method</a></td></tr>
         <tr><td>OpenPew</td><td>OpenPew</td><td><a href="https://x.com/op_industries_/status/2040845190714249523">OpenPew’s post</a></td></tr>
       </tbody>
     </table>
   </div>
-  <p>The method affects the number. Microphone positions, echoes, how much of each recording is used, and how shots are combined can all change an AHU, so use extra caution when comparing tests from different sources. Use the <strong>Tester</strong> filter to choose which sources you see.</p>
+  <p>The method affects the number. Microphone positions, echoes, how much of each recording is used, and how shots are combined can all change an ARU, so use extra caution when comparing tests from different sources. Use the <strong>Tester</strong> filter to choose which sources you see.</p>
 
-  <h2 id="score">From AHU to a score</h2>
-  <p>The score starts with a shot count: 500 divided by the warned AHU. AHAAH’s limit is 500 AHU in 24 hours for occasional exposure, meaning no more than once a week. The score is then 10 × ln(shots) − 10, kept between 0 and 100.</p>
-  <p>The scale is logarithmic because AHU varies so widely: scored tests run from less than 0.1 to more than 100. Halving the AHU adds about 7 points, wherever the test sits on the scale. About 3 shots scores 0 and about 60,000 scores 100.</p>
-  <p>Ear and muzzle, and every caliber, use the same equation. Unwarned AHU is listed but doesn’t affect the score.</p>
+  <h2 id="score">From ARU to a score</h2>
+  <p>The score starts with a shot count: 500 divided by the warned ARU. AHAAH’s limit is 500 ARU in 24 hours for occasional exposure, meaning no more than once a week. The score is then 10 × ln(shots) − 10, kept between 0 and 100.</p>
+  <p>The scale is logarithmic because ARU varies so widely: scored tests run from less than 0.1 to more than 100. Halving the ARU adds about 7 points, wherever the test sits on the scale. About 3 shots scores 0 and about 60,000 scores 100.</p>
+  <p>Ear and muzzle, and every caliber, use the same equation. Unwarned ARU is listed but doesn’t affect the score.</p>
 
   <h2 id="limits">Limits</h2>
   <p>These apply to every source. Each method page lists its own limits too. For what affects a test result and how far to extrapolate from it, see <a href="how-to-use.html">how to use ShushIndex</a>.</p>
@@ -61,14 +61,14 @@
     <li>Scores aren’t corrected for the gun, the load, the place, or the tester.</li>
     <li>The Army standard, MIL-STD-1474E, only says to trim recordings to “a suitable length”, so sources may cut them at different points.</li>
     <li>ShushIndex lists the average of the shots in a test. MIL-STD-1474E uses the worst shot instead.</li>
-    <li>When a tester publishes its own AHUs, ShushIndex lists them as published and hasn’t recalculated them.</li>
+    <li>When a tester publishes its own ARUs, ShushIndex lists them as published and hasn’t recalculated them.</li>
     <li>AHAAH is a model. A higher score does not mean a setup is safe without hearing protection.</li>
   </ul>
 </main>
 <footer>Data sources:
   <ul>
-    <li><a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a>, and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). ShushIndex calculated the AHUs from TBAC’s recordings.</li>
-    <li><a href="https://x.com/op_industries_/status/2040845190714249523">OpenPew</a>, which published its own AHUs.</li>
+    <li><a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a>, and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). ShushIndex calculated the ARUs from TBAC’s recordings.</li>
+    <li><a href="https://x.com/op_industries_/status/2040845190714249523">OpenPew</a>, which published its own ARUs.</li>
   </ul>
   Scores are ShushIndex’s own calculations. ShushIndex is not affiliated with these sources.
   <br>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies. Your searches and filters are not sent.</footer>

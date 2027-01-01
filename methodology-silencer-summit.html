@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silencer Summit method - ShushIndex</title>
-<meta name="description" content="How ShushIndex calculates AHUs from the Silencer Summit sound recordings.">
+<meta name="description" content="How ShushIndex calculates ARUs from the Silencer Summit sound recordings.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ShushIndex">
 <meta property="og:title" content="Silencer Summit method - ShushIndex">
-<meta property="og:description" content="How ShushIndex calculates AHUs from the Silencer Summit sound recordings.">
+<meta property="og:description" content="How ShushIndex calculates ARUs from the Silencer Summit sound recordings.">
 <meta property="og:url" content="https://kevinharbin.github.io/ShushIndex/methodology-silencer-summit.html">
 <meta property="og:image" content="https://kevinharbin.github.io/ShushIndex/preview.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="ShushIndex, with a graph of ear scores against muzzle scores">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Silencer Summit method - ShushIndex">
-<meta name="twitter:description" content="How ShushIndex calculates AHUs from the Silencer Summit sound recordings.">
+<meta name="twitter:description" content="How ShushIndex calculates ARUs from the Silencer Summit sound recordings.">
 <meta name="twitter:image" content="https://kevinharbin.github.io/ShushIndex/preview.png">
 <meta name="twitter:image:alt" content="ShushIndex, with a graph of ear scores against muzzle scores">
 <link rel="stylesheet" href="style.css">
@@ -27,7 +27,7 @@
 <header>
   <p class="nav"><a href="./">← All tests</a> · <a href="methodology.html">Methodology for all sources</a> · <a href="how-to-use.html">How to use</a> · <a href="help.html">How you can help</a></p>
   <h1>Silencer Summit method</h1>
-  <p>This page covers only the Silencer Summit tests. Thunder Beast Arms (TBAC) publishes sound recordings from them, but no AHAAH results. ShushIndex runs those recordings through the U.S. Army’s <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> program to get AHUs. They are ShushIndex’s own calculations, not TBAC’s.</p>
+  <p>This page covers only the Silencer Summit tests. Thunder Beast Arms (TBAC) publishes sound recordings from them, but no AHAAH results. ShushIndex runs those recordings through the U.S. Army’s <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> program to get ARUs. They are ShushIndex’s own calculations, not TBAC’s.</p>
   <p>This page explains how ShushIndex uses the recordings. For how the tests were run, see TBAC’s pages for <a href="https://thunderbeastarms.com/sound/summit2024/">2024</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025</a>, and <a href="https://thunderbeastarms.com/sound/summit2026/">2026</a>.</p>
 </header>
 <main>
@@ -69,14 +69,14 @@
   <p>AHAAH adds up hazard over the whole clip, so the clip’s length changes the result. Each clip ends at 75 ms on the recording, about 25 ms after the shot. TBAC <a href="https://thunderbeastarms.com/sound/summit2025/#EXPERIMENTAL-SETUP">found that echoes from the walls arrive at about that point</a> and ends its own sound level measurement there too. Past it, the clip would be measuring the building.</p>
   <p><strong>Ideally, these tests would have been recorded outdoors,</strong> away from walls and roofs. With no wall echoes, the clip wouldn’t need to stop so early, and the cutoff would matter much less. The ground would still reflect some sound. Because the tests were indoors, the cutoff is a compromise: it keeps out most of the echoes, but it also drops any sound from the shot itself that comes later.</p>
   <h3>How much the cutoff changes the result</h3>
-  <p>This matters most for quiet suppressors. These are AHU for the same shots with two cutoffs:</p>
+  <p>This matters most for quiet suppressors. These are ARU for the same shots with two cutoffs:</p>
   <ul>
     <li><strong>Short clip:</strong> ends 25 ms after the shot, before most of the wall echoes. This is what ShushIndex uses.</li>
     <li><strong>Long clip:</strong> ends 120 ms after the shot, so it includes the wall echoes.</li>
   </ul>
   <div class="scroll">
     <table class="plain">
-      <caption>AHU at the shooter’s ear, where lower means less hazard. Each is the average of five shots, calculated from 2024 SILENCER SUMMIT recordings.</caption>
+      <caption>ARU at the shooter’s ear, where lower means less hazard. Each is the average of five shots, calculated from 2024 SILENCER SUMMIT recordings.</caption>
       <thead>
         <tr><th scope="col" rowspan="2">Suppressor and ammo</th><th scope="colgroup" colspan="2" class="num">Unwarned</th><th scope="colgroup" colspan="2" class="num">Warned</th></tr>
         <tr><th scope="col" class="num">Short clip</th><th scope="col" class="num">Long clip</th><th scope="col" class="num">Short clip</th><th scope="col" class="num">Long clip</th></tr>
@@ -89,7 +89,7 @@
       </tbody>
     </table>
   </div>
-  <p>The long clip gives higher AHU every time because everything after the cutoff, mostly echoes, adds hazard. For the quietest test here, FPM Nyati, warned AHU is about 12 times as high. For the loudest, FPM Dirty Dachshund on 5.56 NATO, it is about 1.3 times as high.</p>
+  <p>The long clip gives higher ARU every time because everything after the cutoff, mostly echoes, adds hazard. For the quietest test here, FPM Nyati, warned ARU is about 12 times as high. For the loudest, FPM Dirty Dachshund on 5.56 NATO, it is about 1.3 times as high.</p>
   <p>The echo from the ground arrives about 7 ms after the shot and overlaps it, so it can’t be removed. The bullet’s supersonic crack is also left in.</p>
 
   <h2>Steps for each shot</h2>
@@ -134,7 +134,7 @@
     <li>The 5.56 NATO bare muzzle test is a single shot. TBAC has only one valid recording for it.</li>
   </ul>
 </main>
-<footer>Silencer Summit test data and recordings come from the <a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a>, and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). AHUs and scores are ShushIndex’s own calculations. ShushIndex is not affiliated with TBAC.
+<footer>Silencer Summit test data and recordings come from the <a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a>, and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). ARUs and scores are ShushIndex’s own calculations. ShushIndex is not affiliated with TBAC.
   <br>Visits are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies. Your searches and filters are not sent.</footer>
 <script type="module" src="visits.js"></script>
 </body>
