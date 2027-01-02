@@ -31,7 +31,7 @@ Tests can come from any source. The scores are calculated the same way for all o
 | Source | AHAAH results from | Method |
 |---|---|---|
 | Silencer Summit | ShushIndex, from TBAC's recordings | [methodology-silencer-summit.html](https://kevinharbin.github.io/ShushIndex/methodology-silencer-summit.html) |
-| OpenPew | OpenPew | [OpenPew's post](https://x.com/op_industries_/status/2040845190714249523) |
+| OpenPew | OpenPew at the ear, ShushIndex at the muzzle | [OpenPew's post](https://x.com/op_industries_/status/2040845190714249523) |
 
 Adding a source is the site owner's job, before merging the first tests from a new tester:
 
